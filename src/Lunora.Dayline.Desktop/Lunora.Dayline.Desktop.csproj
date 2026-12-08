@@ -8,6 +8,7 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>Lunora_Dayline_Desktop</RootNamespace>
     <AssemblyName>Lunora.Atlas</AssemblyName>
+    <ApplicationIcon>Assets\AtlasIcons\botanical.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

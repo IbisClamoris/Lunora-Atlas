@@ -382,7 +382,7 @@ public sealed partial class MainWindow
         ["Atlas учтёт событие при планировании задач."]="Atlas will account for this event when scheduling tasks.",
         ["Basic работает локально без модели. Local использует Qwen3 4B Instruct через Ollama на этом компьютере. Данные не отправляются в облако."]="Basic works locally without a model. Local uses Qwen3 4B Instruct through Ollama on this computer. No data is sent to the cloud.",
         ["Google Calendar пока не подключён."]="Google Calendar is not connected yet.",
-        ["LANGUAGE / ЯЗЫК"]="LANGUAGE",
+        ["ЯЗЫК"]="LANGUAGE",
         ["Lunora Atlas работает локально. Твои проекты и задачи остаются на этом компьютере."]="Lunora Atlas runs locally. Your projects and tasks stay on this computer.",
         ["Автораскладка"]="Auto layout",
         ["Активные"]="Active",

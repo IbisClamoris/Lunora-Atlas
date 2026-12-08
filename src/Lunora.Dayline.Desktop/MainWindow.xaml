@@ -816,7 +816,7 @@
                             </StackPanel>
                             <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="LANGUAGE / ЯЗЫК" FontSize="10" CharacterSpacing="140" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                    <TextBlock Text="ЯЗЫК" FontSize="10" CharacterSpacing="140" Foreground="{ThemeResource AtlasAccentBrush}" />
                                     <TextBlock Text="Язык интерфейса" FontSize="18" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
                                     <TextBlock Text="Выбери язык приложения. Настройка сохранится после перезапуска." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
                                     <ComboBox x:Name="LanguagePicker" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="LanguagePicker_SelectionChanged">
