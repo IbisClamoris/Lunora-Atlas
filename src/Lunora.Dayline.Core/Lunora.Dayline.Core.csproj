@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <Target Name="GenerateGoogleOAuthBuildConfig" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <LunoraGoogleClientSecretBase64 Condition="'$(LunoraGoogleClientSecretBase64)' == ''">$(LUNORA_GOOGLE_CLIENT_SECRET_B64)</LunoraGoogleClientSecretBase64>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)GoogleOAuthBuildConfig.g.cs" Lines="namespace Lunora.Dayline.Core { internal static class GoogleOAuthBuildConfig { internal const string ClientSecretBase64 = &quot;$(LunoraGoogleClientSecretBase64)&quot;%3B } }" Overwrite="true" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)GoogleOAuthBuildConfig.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

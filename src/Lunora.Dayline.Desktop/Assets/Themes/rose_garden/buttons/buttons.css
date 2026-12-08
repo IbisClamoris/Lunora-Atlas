@@ -1,0 +1,60 @@
+/* Lunora Rose Garden: кнопки. Состояния: .s-hover .s-press .s-sel [disabled] */
+:root{--bg:#F5ECE6;--paper:#FCF8F3;--panel:#F8F0EA;--ink:#55363B;--muted:#93777A;--line:#DEC6BF;--accent:#A86E74;--accentInk:#FCF8F3;--accent2:#B69A62;--soft:#F1DED8;--hover:#F6E8E3;--press:#ECD3CC;--danger:#8A4E58;--bf:Constantia,"Palatino Linotype",Georgia,serif;--orn:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M12%2014.7C16.14%2015.43%2017.84%2019.31%2017.68%2022.81C14.34%2021.77%2011.27%2018.84%2012%2014.7Z%22%20fill%3D%22%23A3A17A%22%20stroke%3D%22%236A4247%22%20stroke-width%3D%220.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2014.7L16.66%2021.35%22%20fill%3D%22none%22%20stroke%3D%22%236A4247%22%20stroke-width%3D%220.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2014.7C12.73%2018.84%209.66%2021.77%206.32%2022.81C6.16%2019.31%207.86%2015.43%2012%2014.7Z%22%20fill%3D%22%23A3A17A%22%20stroke%3D%22%236A4247%22%20stroke-width%3D%220.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2014.7L7.34%2021.35%22%20fill%3D%22none%22%20stroke%3D%22%236A4247%22%20stroke-width%3D%220.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%205.7A3.35%203.35%200%200%201%2017.14%209.43A3.35%203.35%200%200%201%2015.17%2015.47A3.35%203.35%200%200%201%208.83%2015.47A3.35%203.35%200%200%201%206.86%209.43A3.35%203.35%200%200%201%2012%205.7Z%22%20fill%3D%22%23D7AFAE%22%20stroke%3D%22%236A4247%22%20stroke-width%3D%220.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8.45%209.81L9.4%208.53L10.75%207.8L12.23%207.7L13.57%208.21L14.53%209.2L14.97%2010.45L14.85%2011.72L14.23%2012.78L13.27%2013.45L12.17%2013.64L11.14%2013.36L10.36%2012.71L9.96%2011.84L9.96%2010.94L10.32%2010.16L10.94%209.64L11.66%209.45L12.35%209.58L12.88%209.97L13.16%2010.49L13.18%2011.04L12.99%2011.49L12.65%2011.78L12.27%2011.87L11.94%2011.79L11.72%2011.59%22%20fill%3D%22none%22%20stroke%3D%22%238A4E58%22%20stroke-width%3D%220.45%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+:root{--br:16px 4px 16px 4px;--bri:12px 3px 12px 3px;--pin:1px solid rgba(214,186,128,.85);--tgr:13px 4px 13px 4px;--tgk:10px 3px 10px 3px}
+.b-outline,.b-no{border:3px double var(--accent)}
+/* ---------- buttons: shared anatomy ---------- */
+.b{--bh:color-mix(in srgb,var(--accent) 86%,var(--ink));--bp:color-mix(in srgb,var(--accent) 72%,var(--ink));font:14px/1 var(--bf);padding:10px 18px;border:1px solid transparent;border-radius:var(--br);display:inline-flex;gap:8px;align-items:center;cursor:pointer;transition:background .15s,box-shadow .15s,transform .08s;color:var(--ink);background:transparent;white-space:nowrap;letter-spacing:var(--bls,0);font-variant:var(--bfv,normal)}
+.b .orn{width:15px;height:15px;background:var(--orn) center/contain no-repeat;flex:none}
+.b svg{flex:none}
+.b-primary,.b-fab,.b-ok{background:var(--accent);color:var(--accentInk);outline:var(--pin,none);outline-offset:-4px}
+.b-primary:hover,.b-primary.s-hover,.b-fab:hover,.b-fab.s-hover,.b-ok:hover,.b-ok.s-hover{background:var(--bh)}
+.b-primary.s-press,.b-fab.s-press,.b-ok.s-press,.b-primary:active,.b-fab:active,.b-ok:active{background:var(--bp);transform:translateY(1px)}
+.b-secondary,.b-dd{background:var(--soft);border-color:var(--line)}
+.b-secondary:hover,.b-secondary.s-hover,.b-dd:hover,.b-dd.s-hover{background:color-mix(in srgb,var(--soft) 70%,var(--line))}
+.b-secondary.s-press,.b-dd.s-press,.b-secondary:active{background:var(--press);transform:translateY(1px)}
+.b-outline,.b-no{border-color:var(--accent);color:var(--accent)}
+.b-outline:hover,.b-outline.s-hover,.b-no:hover,.b-no.s-hover{background:var(--hover)}
+.b-outline.s-press,.b-no.s-press,.b-outline:active{background:var(--press);transform:translateY(1px)}
+.b-text{color:var(--accent);padding:10px 6px;border-radius:4px}
+.b-text:hover,.b-text.s-hover{background:var(--hover)}
+.b-text.s-press{background:var(--press)}
+.b-text.s-sel{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.b-fab{width:48px;height:48px;border-radius:50%;padding:0;justify-content:center}
+.b-icon{width:34px;height:34px;padding:0;justify-content:center;border-radius:var(--bri);border-color:var(--line);background:var(--paper)}
+.b-icon:hover,.b-icon.s-hover{background:var(--hover)}
+.b-icon.s-press{background:var(--press)}
+.b-icon.s-sel{background:var(--soft);border-color:var(--accent)}
+.s-sel:not(.b-text):not(.b-icon){box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--accent2)}
+.b[disabled],.b.dis{opacity:.42;cursor:not-allowed;filter:saturate(.35);transform:none!important}
+.tg{width:46px;height:26px;border-radius:var(--tgr,13px);background:var(--line);position:relative;display:inline-block;cursor:pointer;transition:.2s;border:1px solid color-mix(in srgb,var(--line) 70%,var(--ink))}
+.tg i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:var(--tgk,50%);background:var(--paper) var(--orn) center/12px no-repeat;transition:.2s}
+.tg.s-hover{background:color-mix(in srgb,var(--line) 75%,var(--ink))}
+.tg.s-press i{width:24px}
+.tg.s-sel{background:var(--accent);border-color:var(--accent)}.tg.s-sel i{left:22px}
+.tg.dis{opacity:.42;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--br);padding:3px;background:var(--soft);gap:2px}
+.seg span{padding:7px 12px;border-radius:var(--br);font:13px/1 var(--bf);color:var(--muted);cursor:pointer}
+.seg span.on{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.seg.s-hover span:nth-child(2){background:var(--hover);color:var(--ink)}
+.seg.s-press span:nth-child(2){background:var(--press);color:var(--ink)}
+.seg.s-sel span:nth-child(2){background:var(--accent);color:var(--accentInk);box-shadow:none}
+.seg.dis{opacity:.42}
+.pair{display:inline-flex;gap:8px}
+
+/* ---------- theme-specific button identity ---------- */
+.t-botanical{--br:999px;--bri:50%;--pin:1px solid rgba(251,248,240,.5)}
+.t-botanical .b-outline{border-width:1px}
+.t-lavender{--br:12px;--bri:10px;--pin:1px dotted rgba(251,248,245,.75)}
+.t-lavender .b-secondary,.t-lavender .b-dd{border-style:dashed}
+.t-rose{--br:16px 4px 16px 4px;--bri:12px 3px 12px 3px;--pin:1px solid rgba(214,186,128,.85);--tgr:13px 4px 13px 4px;--tgk:10px 3px 10px 3px}
+.t-rose .b-outline,.t-rose .b-no{border:3px double var(--accent)}
+.t-library{--br:0;--bri:0;--pin:1px solid rgba(168,138,78,.9);--bls:.06em;--bfv:small-caps;--tgr:2px;--tgk:1px}
+.t-library .b-secondary,.t-library .b-dd{background:var(--paper);outline:1px solid var(--line);outline-offset:-4px}
+.t-library .b-fab{border-radius:50%}
+.t-moonlight{--br:999px;--bri:50%;--pin:none}
+.t-moonlight .b-primary,.t-moonlight .b-ok{box-shadow:inset 0 0 0 1px rgba(248,247,242,.35)}
+.t-moonlight .b-outline,.t-moonlight .b-no{border-color:var(--muted)}
+.t-midnight{--br:3px;--bri:3px;--pin:1px solid rgba(26,31,53,.45);--tgr:4px;--tgk:2px}
+.t-midnight .b-secondary,.t-midnight .b-dd{background:var(--panel);border-color:#56607F}
+.t-midnight .b-icon{background:var(--panel)}
+.t-midnight .b-primary:hover,.t-midnight .b-primary.s-hover,.t-midnight .b-ok.s-hover,.t-midnight .b-fab.s-hover{--bh:color-mix(in srgb,var(--accent) 85%,#fff)}

@@ -1,0 +1,1010 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Lunora_Dayline_Desktop.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Lunora Atlas">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    <Grid x:Name="AtlasRootGrid" Background="{ThemeResource AtlasBackgroundBrush}" KeyDown="MainWindow_KeyDown" IsTabStop="True">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="252" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <!-- Lunora Moonlight visual layer: quiet paper grain and celestial artwork. -->
+
+
+        <!-- Sidebar -->
+        <Border x:Name="SidebarSurface" Grid.Column="0" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="Transparent" BorderThickness="0">
+            <Grid Padding="22,26,18,22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="32" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Border Width="46" Height="46" CornerRadius="16" Background="{ThemeResource AtlasSelectedBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1"><Image x:Name="AtlasLogoImage" Width="40" Height="40" Stretch="Uniform" /></Border>
+                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="LUNORA" FontSize="10" CharacterSpacing="220" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        <TextBlock Text="Atlas" FontSize="21" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Spacing="7">
+                    <TextBlock Text="WORKSPACE" FontSize="10" CharacterSpacing="150" Foreground="{ThemeResource AtlasSecondaryBrush}" Margin="10,0,0,10" />
+                    <Button x:Name="TodayNavButton" Click="NavigateToday_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE80F;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            <TextBlock Text="Сегодня" FontSize="13" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="AtlasNavButton" Click="NavigateAtlas_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13"><FontIcon Glyph="&#xE8D4;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}"/><TextBlock Text="Атлас" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                    </Button>                    <Button x:Name="InboxNavButton" Click="NavigateInbox_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE9D5;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            <TextBlock Text="Входящие" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="PlannedNavButton" Click="NavigatePlanned_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE823;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            <TextBlock Text="Запланировано" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="ProjectsNavButton" Click="NavigateProjects_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE8A5;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            <TextBlock Text="Проекты и карты" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="CalendarNavButton" Click="NavigateCalendar_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE787;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            <TextBlock Text="Календарь" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="CompletedNavButton" Click="NavigateCompleted_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="12,11">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE73E;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            <TextBlock Text="Выполненные" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Grid.Row="4" Spacing="8">
+                    <Border Height="1" Background="{ThemeResource AtlasBorderBrush}" Margin="5,0,5,10" />
+                    <Button x:Name="SettingsNavButton" Click="NavigateSettings_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="12,10">
+                        <StackPanel Orientation="Horizontal" Spacing="13">
+                            <FontIcon Glyph="&#xE713;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            <TextBlock Text="Настройки" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        </StackPanel>
+                    </Button>
+                    <Border Background="{ThemeResource AtlasSurfaceBrush}" CornerRadius="12" Padding="12" Margin="2,10,2,0">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="LUNORA LOCAL" FontSize="9" CharacterSpacing="130" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                            <TextBlock Text="Данные хранятся на этом ПК" FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main content -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid x:Name="WorkspaceHeaderSurface" Grid.Row="0" Padding="38,19,42,18" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="0,0,0,1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="2">
+                    <TextBlock Text="PERSONAL WORKSPACE" FontSize="9" CharacterSpacing="170" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                    <TextBlock x:Name="WorkspaceLabel" Text="Твоё пространство" FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                    <Image x:Name="ThemeDividerImage" Visibility="Collapsed" Height="16" Width="190" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Fill" Opacity="0.78" IsHitTestVisible="False" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                    <Border Width="8" Height="8" CornerRadius="4" Background="{ThemeResource AtlasAccentBrush}" />
+                    <TextBlock Text="Локальный режим" FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+
+            <ScrollViewer x:Name="MainScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" SizeChanged="MainScroll_SizeChanged" Background="Transparent">
+                <Grid x:Name="PageContent" Padding="48,38,56,60" MaxWidth="1480" HorizontalAlignment="Stretch" ColumnSpacing="24" SizeChanged="PageContent_SizeChanged">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.08*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="22" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="22" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="18" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="18" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="0" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Canvas x:Name="ThemeArtworkLayer" Grid.RowSpan="11" Grid.ColumnSpan="2" IsHitTestVisible="False">
+                        <Image x:Name="ThemeTextureImage" Stretch="Fill" Opacity="0.055" IsHitTestVisible="False" />
+                        <Image x:Name="ThemeDecorationImage" Width="440" Height="440" Opacity="0.12" IsHitTestVisible="False">
+                            <Image.Source>
+                                <SvgImageSource UriSource="ms-appx:///Assets/Themes/moonlight/decor/sozvezdie.svg" />
+                            </Image.Source>
+                        </Image>
+                        <Image x:Name="ThemeSecondaryDecorationImage" Width="310" Height="210" Opacity="0.075" IsHitTestVisible="False">
+                            <Image.Source>
+                                <SvgImageSource UriSource="ms-appx:///Assets/Themes/moonlight/decor/zvezdnaya-rossyp.svg" />
+                            </Image.Source>
+                        </Image>
+                    </Canvas>                    <Image x:Name="PageBackgroundDecorationImage" Visibility="Collapsed" IsHitTestVisible="False" />
+
+                    <!-- Greeting -->
+                    <Grid Grid.ColumnSpan="2">
+                        <StackPanel Spacing="3" HorizontalAlignment="Left">
+                            <TextBlock x:Name="DateLabel" Text="ТВОЁ ПРОСТРАНСТВО  /  СЕГОДНЯ" FontSize="10" CharacterSpacing="175" Foreground="{ThemeResource AtlasSecondaryBrush}" HorizontalAlignment="Left" TextAlignment="Left" />
+                            <TextBlock x:Name="GreetingTitle" Text="Твой день. Твой ритм." FontSize="36" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" MaxWidth="850" Margin="0" HorizontalAlignment="Left" TextAlignment="Left" />
+                            <TextBlock x:Name="GreetingSubtitle" Text="Спокойный обзор дел, планов и того, что действительно важно." FontSize="14" Foreground="{ThemeResource AtlasSecondaryBrush}" HorizontalAlignment="Left" TextAlignment="Left" />
+                            <Image x:Name="ThemeSectionDividerImage" Height="20" Width="250" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Fill" Opacity="0.74" IsHitTestVisible="False" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Overview cards -->
+                    <Grid x:Name="OverviewCards" Grid.Row="2" Grid.ColumnSpan="2" ColumnSpacing="18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.7*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasAccentBrush}" BorderThickness="1" CornerRadius="20" Padding="24">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="ФОКУС НА СЕГОДНЯ" FontSize="9" CharacterSpacing="150" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                    <TextBlock x:Name="FocusCount" Text="Начнём спокойно" FontSize="25" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                    <TextBlock x:Name="FocusDescription" Text="Добавь дела, а я помогу навести порядок." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <FontIcon Grid.Column="1" Glyph="&#xE734;" FontSize="24" Foreground="{ThemeResource AtlasAccentBrush}" VerticalAlignment="Top" Margin="10,3,0,0" />
+                            </Grid>
+                        </Border>
+                        <Border Grid.Column="1" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="21">
+                            <StackPanel Spacing="12">
+                                <Border Width="36" Height="36" CornerRadius="12" Background="{ThemeResource AtlasAccentSoftBrush}" HorizontalAlignment="Left">
+                                    <FontIcon Glyph="&#xE73A;" FontSize="15" Foreground="{ThemeResource AtlasAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock x:Name="TaskCount" Text="0 задач" FontSize="24" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                <TextBlock Text="в активном списке" FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="21">
+                            <StackPanel Spacing="12">
+                                <Border Width="36" Height="36" CornerRadius="12" Background="{ThemeResource AtlasAccentSoftBrush}" HorizontalAlignment="Left">
+                                    <FontIcon Glyph="&#xE930;" FontSize="15" Foreground="{ThemeResource AtlasSuccessBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock x:Name="CompletedCount" Text="0" FontSize="24" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                <TextBlock Text="выполнено всего" FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Capture -->
+                    <Grid x:Name="CaptureHeading" Grid.Row="4" Grid.ColumnSpan="2">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Быстрая запись" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                            <TextBlock Text="Зафиксируй задачу или мысль, чтобы не держать её в голове." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                        </StackPanel>
+                    </Grid>
+                    <Border x:Name="CapturePanel" Grid.Row="6" Grid.Column="0" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="16">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <Border Width="42" Height="42" CornerRadius="13" Background="{ThemeResource AtlasSagePanelBrush}">
+                                <FontIcon Glyph="&#xE710;" FontSize="16" Foreground="{ThemeResource AtlasAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBox x:Name="TaskInput" Grid.Column="1" PlaceholderText="Что нужно сделать?" Padding="12,10" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" KeyDown="TaskInput_KeyDown" />
+                            <Button Grid.Column="2" Content="Добавить задачу" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasAccentBrush}" Padding="19,11" Click="AddTask_Click" />
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="AtlasShortcutPanel" Grid.Row="6" Grid.Column="1" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="18">
+                        <Grid ColumnSpacing="14"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                        <Border x:Name="AtlasShortcutIconBadge" Width="42" Height="42" CornerRadius="13" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasAccentBrush}" BorderThickness="1" Loaded="AtlasShortcutPanel_Loaded">
+                                <Border.Shadow><ThemeShadow /></Border.Shadow>
+                                <Border.Resources>
+                                    <Storyboard x:Key="AtlasShortcutIconPulse">
+                                        <DoubleAnimation Storyboard.TargetName="AtlasShortcutGlow" Storyboard.TargetProperty="Opacity" From="0.16" To="0.78" Duration="0:0:2.4" AutoReverse="True" RepeatBehavior="Forever" />
+                                        <DoubleAnimation Storyboard.TargetName="AtlasShortcutGlow" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.94" To="1.14" Duration="0:0:2.4" AutoReverse="True" RepeatBehavior="Forever" />
+                                        <DoubleAnimation Storyboard.TargetName="AtlasShortcutGlow" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.94" To="1.14" Duration="0:0:2.4" AutoReverse="True" RepeatBehavior="Forever" />
+                                    </Storyboard>
+                                </Border.Resources>
+                                <Grid Width="42" Height="42" IsHitTestVisible="False">
+                                    <Ellipse x:Name="AtlasShortcutGlow" Width="35" Height="35" Fill="{ThemeResource AtlasAccentBrush}" Opacity="0.28" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                        <Ellipse.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1" /></Ellipse.RenderTransform>
+                                    </Ellipse>
+                                    <Image x:Name="AtlasShortcutIconImage" Width="36" Height="36" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4"><TextBlock Text="Атлас" FontSize="16" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="Анализ проектов, планирование и работа с задачами в отдельном пространстве." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/></StackPanel>
+                            <Button Grid.Column="2" Content="Открыть" Click="NavigateAtlas_Click" VerticalAlignment="Center" Padding="16,10" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}"/>
+                        </Grid>
+                    </Border>
+                    <!-- Tasks -->
+                    <Border x:Name="PlannerPanel" Grid.Row="8" Grid.Column="0" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="22">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="План на день" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                    <TextBlock x:Name="PlanSummary" Text="Составим реалистичное расписание с учётом сроков и приоритетов." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button Grid.Column="1" x:Name="BuildPlanButton" Content="Составить план" Click="BuildPlan_Click" Padding="16,9" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" VerticalAlignment="Center" />
+                            </Grid>
+                            <ListView x:Name="PlanList" Background="Transparent" BorderThickness="0" SelectionMode="None" Visibility="Collapsed">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,5">
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="100" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding TimeLabel}" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasAccentBrush}" VerticalAlignment="Center" />
+                                                <StackPanel Grid.Column="1" Spacing="3">
+                                                    <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding MetaLabel}" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding DurationLabel}" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                                    <Button Content="✓" Tag="{Binding TaskId}" Click="PlanComplete_Click" IsEnabled="{Binding CanAct}" Padding="7,4" MinWidth="30" MinHeight="28" ToolTipService.ToolTip="Отметить выполненной" />
+                                                    <Button Content="▶" Tag="{Binding TaskId}" Click="PlanStart_Click" IsEnabled="{Binding CanAct}" Padding="7,4" MinWidth="30" MinHeight="28" ToolTipService.ToolTip="Начать сейчас" />
+                                                    <Button Content="↑" Tag="{Binding TaskId}" CommandParameter="up" Click="PlanMove_Click" IsEnabled="{Binding CanAct}" Padding="7,4" MinWidth="28" MinHeight="28" ToolTipService.ToolTip="Переместить выше" />
+                                                    <Button Content="↓" Tag="{Binding TaskId}" CommandParameter="down" Click="PlanMove_Click" IsEnabled="{Binding CanAct}" Padding="7,4" MinWidth="28" MinHeight="28" ToolTipService.ToolTip="Переместить ниже" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <TextBlock x:Name="PlanWarnings" FontSize="11" Foreground="{ThemeResource AtlasWarningBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+                    <Grid x:Name="TasksSection" Grid.Row="8" Grid.Column="1">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="18" /><RowDefinition Height="Auto" /><RowDefinition Height="16" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <Grid x:Name="InboxSummaryPanel" Visibility="Collapsed" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Background="{ThemeResource AtlasSelectedBrush}" BorderBrush="{ThemeResource AtlasAccentBrush}" BorderThickness="1" CornerRadius="16" Padding="18,16">
+                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Width="42" Height="42" CornerRadius="13" Background="{ThemeResource AtlasAccentSoftBrush}"><FontIcon Glyph="&#xE715;" FontSize="18" Foreground="{ThemeResource AtlasAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center"><TextBlock Text="К РАЗБОРУ" FontSize="9" CharacterSpacing="130" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="InboxTotalCount" Text="0 задач" FontSize="23" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="Новые задачи и мысли" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                                </Grid>
+                            </Border>
+                            <Border Grid.Column="1" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="18,16">
+                                <StackPanel Spacing="4" VerticalAlignment="Center"><TextBlock Text="ВЫСОКИЙ ПРИОРИТЕТ" FontSize="9" CharacterSpacing="90" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="InboxPriorityCount" Text="0" FontSize="25" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="Требуют решения" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="18,16">
+                                <StackPanel Spacing="4" VerticalAlignment="Center"><TextBlock Text="С ПРОСРОЧКОЙ" FontSize="9" CharacterSpacing="90" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="InboxOverdueCount" Text="0" FontSize="25" FontWeight="SemiBold" Foreground="{ThemeResource AtlasRoseBrush}"/><TextBlock Text="Нужен новый срок" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                            </Border>
+                        </Grid>
+                        <Grid x:Name="CompletedSummaryPanel" Visibility="Collapsed" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Background="{ThemeResource AtlasSelectedBrush}" BorderBrush="{ThemeResource AtlasAccentBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                                <StackPanel Spacing="5"><TextBlock Text="ВСЕГО ЗАВЕРШЕНО" FontSize="9" CharacterSpacing="130" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="CompletedHistoryTotal" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="задач в истории" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="18">
+                                <StackPanel Spacing="5" VerticalAlignment="Center"><TextBlock Text="ЗА ЭТУ НЕДЕЛЮ" FontSize="9" CharacterSpacing="100" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="CompletedHistoryWeek" Text="0" FontSize="27" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="закрытых задач" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="18">
+                                <StackPanel Spacing="5" VerticalAlignment="Center"><TextBlock Text="С ПРОЕКТАМИ" FontSize="9" CharacterSpacing="100" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="CompletedHistoryProjects" Text="0" FontSize="27" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="разных проектов" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                            </Border>
+                        </Grid>                        <Grid Grid.Row="2">
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="ListTitle" Text="Ближайшие дела" FontSize="21" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                <TextBlock x:Name="ListSubtitle" Text="Задачи, которые ждут твоего внимания" FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="9" Padding="10,6">
+                                <TextBlock x:Name="ListStateBadgeText" Text="СЕГОДНЯ" FontSize="9" CharacterSpacing="110" FontWeight="SemiBold" Foreground="{ThemeResource AtlasAccentBrush}" />
+                            </Border>
+                        </Grid>
+                        <StackPanel Grid.Row="4" Spacing="8">
+                            <ListView x:Name="TasksList" Background="Transparent" BorderThickness="0" SelectionMode="None">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="15" Padding="18" Margin="0,0,0,8">
+                                            <Grid ColumnSpacing="13">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <CheckBox Tag="{Binding Id}" Click="TaskCheckBox_Click" IsChecked="{Binding IsCompleted, Mode=OneWay}" VerticalAlignment="Center" MinWidth="30" MinHeight="30" />
+                                                <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding NotesLabel}" FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" MaxLines="2" />
+                                                    <StackPanel Orientation="Vertical" Spacing="3">
+                                                        <TextBlock Text="{Binding PriorityLabel}" FontSize="10" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                                        <TextBlock Text="{Binding DetailsLabel}" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding OverdueLabel}" FontSize="10" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"><TextBlock Text="{Binding StatusLabel}" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" /><Button Content="Изменить" Tag="{Binding Id}" Click="EditTask_Click" Padding="9,6" MinHeight="30" FontSize="10" /><Button Content="Удалить" Tag="{Binding Id}" Click="DeleteTask_Click" Padding="9,6" MinHeight="30" FontSize="10" Background="{ThemeResource AtlasRoseBrush}" BorderBrush="{ThemeResource AtlasDangerBrush}" Foreground="{ThemeResource AtlasTextBrush}" /></StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <Border x:Name="EmptyState" Grid.Row="4" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="22">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+                                    <Border Width="46" Height="46" CornerRadius="15" Background="{ThemeResource AtlasSagePanelBrush}" VerticalAlignment="Center">
+                                        <FontIcon Glyph="&#xE8FB;" FontSize="19" Foreground="{ThemeResource AtlasAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Spacing="4" VerticalAlignment="Center">
+                                        <TextBlock x:Name="EmptyStateTitle" Text="Пока здесь тихо" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                        <TextBlock x:Name="EmptyStateSubtitle" Text="Добавь первую задачу выше. Остальное постепенно организуем." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    <Border x:Name="ProjectsPanel" Grid.Row="10" Grid.ColumnSpan="2" Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="22" Visibility="Collapsed">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="300" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel Spacing="12">
+                                <Grid>
+                                    <TextBlock Text="ПРОЕКТЫ" FontSize="10" CharacterSpacing="150" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                                    <Button HorizontalAlignment="Right" Content="+ Новый" Click="CreateProject_Click" Padding="12,7" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                </Grid>
+                                <ListView x:Name="ProjectsList" SelectionMode="Single" SelectionChanged="ProjectsList_SelectionChanged" Background="Transparent" BorderThickness="0" MinHeight="320">
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="Background" Value="Transparent" />
+                                            <Setter Property="BorderBrush" Value="Transparent" />
+                                            <Setter Property="BorderThickness" Value="0" />
+                                            <Setter Property="Padding" Value="0" />
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="Transparent" BorderBrush="Transparent" BorderThickness="0" CornerRadius="13" Padding="15" Margin="0,0,0,8">
+                                                <StackPanel Spacing="5">
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Description}" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" MaxLines="2" />
+                                                    <TextBlock Text="{Binding Status}" FontSize="9" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                                <TextBlock x:Name="ProjectsEmptyLabel" Text="Пока нет проектов. Создай первый, и здесь появится его рабочее пространство." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Border Grid.Column="1" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="22">
+                                <StackPanel Spacing="12">
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="3">
+                                            <TextBlock x:Name="SelectedProjectName" Text="Выбери проект" FontSize="25" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                            <TextBlock x:Name="SelectedProjectDescription" Text="Здесь будут структура, материалы и референсы проекта." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="Переименовать" Click="RenameProject_Click" Padding="10,7" />
+                                        <Button Grid.Column="3" Content="Удалить" Click="DeleteProject_Click" Padding="10,7" Background="{ThemeResource AtlasRoseBrush}" BorderBrush="{ThemeResource AtlasDangerBrush}" Foreground="{ThemeResource AtlasTextBrush}" />
+                                    </Grid>
+                                    <Border Height="1" Background="{ThemeResource AtlasBorderBrush}" />
+                                    <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="15" Padding="18">
+                                        <StackPanel Spacing="10">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="Этапы проекта" FontSize="16" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                                    <TextBlock Text="Разбей работу на последовательные части и контрольные точки." FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Content="+ Добавить этап" Click="CreateProjectStage_Click" Padding="11,7" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                            </Grid>
+                                            <StackPanel x:Name="ProjectStagesList" Spacing="7" />
+                                            <TextBlock x:Name="ProjectStagesEmptyLabel" Text="Этапов пока нет. Добавь первый, чтобы задать структуру проекта." FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="15" Padding="18">
+                                        <StackPanel Spacing="10">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="Аналитика проекта" FontSize="16" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                                    <TextBlock x:Name="ProjectAnalyticsSummary" Text="Сводка выполнения проекта." FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="INSIGHTS" FontSize="9" CharacterSpacing="120" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                                            </Grid>
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                                <Border Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Прогресс" FontSize="9" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <TextBlock x:Name="ProjectAnalyticsProgress" Text="0%" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Column="1" Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Просрочено" FontSize="9" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <TextBlock x:Name="ProjectAnalyticsOverdue" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasDangerBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Column="2" Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Заблокировано" FontSize="9" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <TextBlock x:Name="ProjectAnalyticsBlocked" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasWarningBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Column="3" Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="Этапы" FontSize="9" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <TextBlock x:Name="ProjectAnalyticsStages" Text="0/0" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                            <ProgressBar x:Name="ProjectAnalyticsProgressBar" Minimum="0" Maximum="100" Value="0" Height="7" Foreground="{ThemeResource AtlasAccentBrush}" Background="{ThemeResource AtlasBorderBrush}" />
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <TextBlock x:Name="ProjectAnalyticsForecast" Text="Прогноз завершения: пока недостаточно данных" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                                <TextBlock Grid.Column="1" Text="ПРОГНОЗ" FontSize="9" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                            </Grid>
+                                            <TextBlock x:Name="ProjectAnalyticsEffort" Text="План и факт времени" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                                <StackPanel Spacing="3"><TextBlock Text="Карта зависимостей" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock x:Name="ProjectDependencyMapSummary" Text="Связи между задачами проекта" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                                                <TextBlock Grid.Column="1" Text="ПОТОК РАБОТ" FontSize="9" CharacterSpacing="90" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center"/>
+                                            </Grid>
+                                            <Border Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8">
+                                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" MaxHeight="430" MinHeight="100">
+                                                    <Canvas x:Name="ProjectDependencyMapCanvas" Width="900" Height="180" Background="Transparent"/>
+                                                </ScrollViewer>
+                                            </Border>
+                                            <TextBlock Text="Загрузка по неделям" FontSize="11" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                            <StackPanel x:Name="ProjectAnalyticsWorkloadRows" Spacing="7" />
+                                            <TextBlock x:Name="ProjectAnalyticsAssignees" Text="Исполнители пока не назначены" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                            <StackPanel x:Name="ProjectAnalyticsStageRows" Spacing="7" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="12">
+                                        <StackPanel Spacing="8">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="Доска проекта" FontSize="16" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                                    <TextBlock x:Name="ProjectBoardSummary" Text="Задачи проекта по статусам." FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="KANBAN" FontSize="9" CharacterSpacing="120" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                                            </Grid>
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Padding="0,2,0,8">
+                                                <Grid ColumnSpacing="8" Width="920" VerticalAlignment="Top">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="224" /><ColumnDefinition Width="224" /><ColumnDefinition Width="224" /><ColumnDefinition Width="224" /></Grid.ColumnDefinitions>
+                                                    <Border Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8" VerticalAlignment="Top">
+                                                        <StackPanel Spacing="5">
+                                                            <TextBlock Text="Входящие" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                            <ScrollViewer MaxHeight="430" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,3,0"><StackPanel x:Name="ProjectBoardInbox" Spacing="6" /></ScrollViewer>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Border Grid.Column="1" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8" VerticalAlignment="Top">
+                                                        <StackPanel Spacing="5">
+                                                            <TextBlock Text="Запланировано" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                            <ScrollViewer MaxHeight="430" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,3,0"><StackPanel x:Name="ProjectBoardPlanned" Spacing="6" /></ScrollViewer>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Border Grid.Column="2" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8" VerticalAlignment="Top">
+                                                        <StackPanel Spacing="5">
+                                                            <TextBlock Text="В работе" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                            <ScrollViewer MaxHeight="430" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,3,0"><StackPanel x:Name="ProjectBoardInProgress" Spacing="6" /></ScrollViewer>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Border Grid.Column="3" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8" VerticalAlignment="Top">
+                                                        <StackPanel Spacing="5">
+                                                            <TextBlock Text="Выполнено" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSuccessBrush}" />
+                                                            <ScrollViewer MaxHeight="430" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,3,0"><StackPanel x:Name="ProjectBoardCompleted" Spacing="6" /></ScrollViewer>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </Grid>
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border x:Name="ProjectTimelineSection" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="15" Padding="18">
+                                        <StackPanel Spacing="10">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="Временная шкала" FontSize="16" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                                    <TextBlock Text="Сроки этапов и контрольные даты задач проекта." FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                                    <TextBlock Text="TIMELINE" FontSize="9" CharacterSpacing="120" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                                                    <Button Content="К полотну ↓" Click="JumpToCanvas_Click" Padding="9,5" MinHeight="28" FontSize="10" />
+                                                    <Button Content="Отменить последнее" Click="UndoTimelineChange_Click" Padding="9,5" MinHeight="28" FontSize="10" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                                <StackPanel MinWidth="1090" Spacing="5">
+                                                    <Grid ColumnSpacing="8">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="190" /><ColumnDefinition Width="900" /></Grid.ColumnDefinitions>
+                                                        <TextBlock Text="Элемент проекта" FontSize="9" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                                                        <Canvas x:Name="ProjectTimelineHeader" Grid.Column="1" Height="28" Width="900" />
+                                                    </Grid>
+                                                    <StackPanel x:Name="ProjectTimelineRows" Spacing="4" />
+                                                </StackPanel>
+                                            </ScrollViewer>
+                                            <TextBlock Text="Полосы показывают длительность этапов и задач, отдельные маркеры — дедлайны." FontSize="9" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Height="1" Background="{ThemeResource AtlasBorderBrush}" />
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="Библиотека референсов" FontSize="16" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                            <TextBlock x:Name="ReferenceSummary" Text="Изображения, документы и материалы проекта." FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="＋ Прикрепить файлы" Click="AttachReferences_Click" Padding="14,8" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                    </Grid>
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <ComboBox x:Name="ReferenceCategory" SelectedIndex="0" Padding="8,4">
+                                            <ComboBoxItem Content="Дизайн" />
+                                            <ComboBoxItem Content="Интерфейс" />
+                                            <ComboBoxItem Content="Архитектура" />
+                                            <ComboBoxItem Content="Конкуренты" />
+                                            <ComboBoxItem Content="Идеи" />
+                                            <ComboBoxItem Content="Документы" />
+                                            <ComboBoxItem Content="Другое" />
+                                        </ComboBox>
+                                        <TextBox x:Name="ReferenceNotesInput" Grid.Column="1" PlaceholderText="Комментарий к добавляемым файлам (необязательно)" Padding="9,7" />
+                                    </Grid>
+                                    <ListView x:Name="ProjectReferencesList" Background="Transparent" BorderThickness="0" SelectionMode="None" MinHeight="220">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="10" Padding="11" Margin="0,0,0,6">
+                                                    <Grid ColumnSpacing="10">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="76" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                        <Border Width="68" Height="58" CornerRadius="7" Background="{ThemeResource AtlasSagePanelBrush}" VerticalAlignment="Center">
+                                                            <Grid>
+                                                                <FontIcon Glyph="&#xE8A5;" FontSize="22" Foreground="{ThemeResource AtlasAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                <TextBlock Text="{Binding FileTypeLabel}" FontSize="9" FontWeight="SemiBold" Foreground="{ThemeResource AtlasAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,5" />
+                                                                <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+                                                            </Grid>
+                                                        </Border>
+                                                        <StackPanel Grid.Column="1" Spacing="4">
+                                                            <TextBlock Text="{Binding FileName}" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" />
+                                                            <TextBlock Text="{Binding Category}" FontSize="10" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                                            <TextBlock Text="{Binding Notes}" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                                        </StackPanel>
+                                                        <Button Grid.Column="2" Content="Открыть" Tag="{Binding Id}" Click="OpenReference_Click" Padding="9,6" />
+                                                        <Button Grid.Column="3" Content="Удалить" Tag="{Binding Id}" Click="DeleteReference_Click" Padding="9,6" Background="{ThemeResource AtlasRoseBrush}" BorderBrush="{ThemeResource AtlasDangerBrush}" Foreground="{ThemeResource AtlasTextBrush}" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                    <TextBlock x:Name="ReferencesEmptyLabel" Text="Пока нет референсов. Прикрепи изображения, скриншоты, PDF или другие файлы." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                    <Grid x:Name="ProjectCanvasSection" RowSpacing="8">
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="0" Spacing="3">
+                                            <TextBlock Text="Визуальное полотно" FontSize="19" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                            <TextBlock x:Name="CanvasSummary" Text="Собирай идеи, заметки и референсы в единую карту проекта." FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Spacing="12">
+                                            <Border Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12,9">
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                                    <Button Content="↑ К временной шкале" Click="JumpToTimeline_Click" Padding="12,7" VerticalAlignment="Center" />
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                                        <TextBlock Text="МАСШТАБ" FontSize="9" CharacterSpacing="90" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                                        <Button Content="−" Click="CanvasZoomOut_Click" Padding="10,6" MinWidth="36" />
+                                                        <Button Content="100%" x:Name="CanvasZoomReset" Click="CanvasZoomReset_Click" Padding="10,6" />
+                                                        <Button Content="＋" Click="CanvasZoomIn_Click" Padding="10,6" MinWidth="36" />
+                                                        <Button Content="Вписать" Click="CanvasFit_Click" Padding="12,6" />
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="2" Text="РАБОЧЕЕ ПОЛОТНО" FontSize="9" CharacterSpacing="85" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Border>
+                                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                                                <Border Grid.Row="0" Grid.Column="0" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12">
+                                                    <StackPanel Spacing="9">
+                                                        <TextBlock Text="ДОБАВИТЬ НА ПОЛОТНО" FontSize="10" CharacterSpacing="95" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6">
+                                                            <Button Grid.Row="0" Grid.Column="0" Content="＋ Задача" Click="AddCanvasTask_Click" Padding="8,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="0" Grid.Column="1" Content="＋ Заметка" Click="AddCanvasNote_Click" Padding="8,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="0" Grid.Column="2" Content="＋ Референс" Click="AddCanvasReference_Click" Padding="8,7" HorizontalAlignment="Stretch" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                                            <Button Grid.Row="1" Grid.Column="0" Content="↗ Связь" Click="AddCanvasConnection_Click" Padding="8,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Content="＋ Группа" Click="AddCanvasGroup_Click" Padding="8,7" HorizontalAlignment="Stretch" />
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Row="0" Grid.Column="1" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12">
+                                                    <StackPanel Spacing="9">
+                                                        <TextBlock Text="РАСКЛАДКА И ВЫРАВНИВАНИЕ" FontSize="10" CharacterSpacing="75" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6">
+                                                            <Button Grid.Row="0" Grid.Column="0" Content="Автораскладка" Click="CanvasAutoArrange_Click" Padding="7,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="0" Grid.Column="1" Content="Выровнять ←" Click="CanvasAlignLeft_Click" Padding="7,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="0" Grid.Column="2" Content="Выровнять ↑" Click="CanvasAlignTop_Click" Padding="7,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="1" Grid.Column="0" Content="Распределить ↔" Click="CanvasDistributeHorizontal_Click" Padding="7,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="1" Grid.Column="1" Content="Распределить ↕" Click="CanvasDistributeVertical_Click" Padding="7,7" HorizontalAlignment="Stretch" />
+                                                            <Button Grid.Row="1" Grid.Column="2" Content="Закрепить / снять" Click="CanvasToggleLock_Click" Padding="7,7" HorizontalAlignment="Stretch" />
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Row="1" Grid.Column="0" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12">
+                                                    <StackPanel Spacing="9">
+                                                        <TextBlock Text="ИСТОРИЯ ИЗМЕНЕНИЙ" FontSize="10" CharacterSpacing="90" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <StackPanel Orientation="Horizontal" Spacing="7">
+                                                            <Button x:Name="CanvasUndoButton" Content="↶ Отменить" Click="CanvasUndo_Click" ToolTipService.ToolTip="Ctrl+Z" IsEnabled="False" Padding="12,7" />
+                                                            <Button x:Name="CanvasRedoButton" Content="↷ Повторить" Click="CanvasRedo_Click" ToolTipService.ToolTip="Ctrl+Y" IsEnabled="False" Padding="12,7" />
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Grid.Row="1" Grid.Column="1" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12">
+                                                    <StackPanel Spacing="9">
+                                                        <TextBlock Text="СНИМКИ И ЭКСПОРТ" FontSize="10" CharacterSpacing="90" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <Button Content="＋ Снимок" Click="CanvasSaveSnapshot_Click" Padding="9,7" />
+                                                            <Button Content="Снимки" Click="CanvasManageSnapshots_Click" Padding="9,7" />
+                                                            <Border Width="1" Height="24" Background="{ThemeResource AtlasBorderBrush}" Margin="3,0" />
+                                                            <Button Content="PNG" Click="CanvasExportPng_Click" Padding="11,7" />
+                                                            <Button Content="PDF" Click="CanvasExportPdf_Click" Padding="11,7" />
+                                                            <Button Content="SVG" Click="CanvasExportSvg_Click" Padding="11,7" />
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Border Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12" Margin="0,2,0,0">
+                                        <StackPanel Spacing="9">
+                                            <TextBlock Text="ВЫДЕЛЕНИЕ И ПОИСК" FontSize="10" CharacterSpacing="90" FontWeight="SemiBold" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Button x:Name="CanvasBulkColorButton" Content="Цвет" Click="CanvasBulkColor_Click" Padding="10,7" IsEnabled="False" />
+                                                    <Button x:Name="CanvasBulkGroupButton" Content="В группу" Click="CanvasBulkGroup_Click" Padding="10,7" IsEnabled="False" />
+                                                    <Button x:Name="CanvasBulkDeleteButton" Content="Удалить" Click="CanvasBulkDelete_Click" Padding="10,7" IsEnabled="False" Background="{ThemeResource AtlasRoseBrush}" BorderBrush="{ThemeResource AtlasDangerBrush}" Foreground="{ThemeResource AtlasRoseBrush}" />
+                                                    <Button x:Name="CanvasClearSelectionButton" Content="Снять выделение" Click="CanvasClearSelection_Click" Padding="10,7" IsEnabled="False" />
+                                                </StackPanel>
+                                                <Grid Grid.Column="1" ColumnDefinitions="140,220,Auto" ColumnSpacing="7">
+                                                    <ComboBox x:Name="CanvasFilterBox" Width="140" SelectedIndex="0" SelectionChanged="CanvasFilterBox_SelectionChanged" ToolTipService.ToolTip="Показать блоки выбранного типа"><ComboBoxItem Content="Все блоки"/><ComboBoxItem Content="Только задачи"/><ComboBoxItem Content="Только заметки"/><ComboBoxItem Content="Только референсы"/><ComboBoxItem Content="Только группы"/></ComboBox>
+                                                    <TextBox Grid.Column="1" x:Name="CanvasSearchBox" Width="220" PlaceholderText="Поиск по полотну…" Padding="9,6" TextChanged="CanvasSearchBox_TextChanged" />
+                                                    <Button Grid.Column="2" Content="Найти" Click="CanvasSearchResultNext_Click" Padding="12,7" />
+                                                </Grid>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasSurfaceBrush}" BorderThickness="1" CornerRadius="12" Padding="8">
+                                        <Grid>
+                                            <ScrollViewer x:Name="CanvasScrollViewer" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ZoomMode="Enabled" MinZoomFactor="0.35" MaxZoomFactor="2.5" MaxHeight="560" ViewChanged="CanvasScrollViewer_ViewChanged">
+                                                <Canvas x:Name="ProjectCanvas" Width="1400" Height="820" Background="{ThemeResource AtlasBackgroundBrush}" PointerPressed="ProjectCanvas_PointerPressed" PointerMoved="ProjectCanvas_PointerMoved" PointerReleased="ProjectCanvas_PointerReleased" PointerCanceled="ProjectCanvas_PointerCanceled" PointerCaptureLost="ProjectCanvas_PointerCaptureLost" />
+                                            </ScrollViewer>
+                                            <Border x:Name="MiniMapPanel" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,14,14" Width="236" Height="154" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="7">
+                                                <Grid RowDefinitions="Auto,*">
+                                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                                        <TextBlock Text="МИНИ-КАРТА" FontSize="9" CharacterSpacing="120" Foreground="{ThemeResource AtlasSecondaryBrush}" VerticalAlignment="Center" />
+                                                        <Button x:Name="MiniMapToggleButton" Grid.Column="1" Content="−" Click="MiniMapToggle_Click" Padding="7,0" MinWidth="28" MinHeight="24" Background="{ThemeResource AtlasSelectedBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                                    </Grid>
+                                                    <Canvas x:Name="MiniMapCanvas" Grid.Row="1" Margin="0,7,0,0" Background="{ThemeResource AtlasSurfaceBrush}" PointerPressed="MiniMapCanvas_PointerPressed" />
+                                                </Grid>
+                                            </Border>
+                                            <Button x:Name="MiniMapRestoreButton" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,14,14" Content="Мини-карта" Visibility="Collapsed" Click="MiniMapRestore_Click" Padding="10,7" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                        </Grid>
+                                    </Border>
+
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="CalendarEventsPanel" Grid.Row="4" Grid.RowSpan="6" Grid.ColumnSpan="2" Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="Transparent" BorderThickness="0" CornerRadius="0" Padding="28" Visibility="Collapsed">
+                        <ScrollViewer Background="{ThemeResource AtlasBackgroundBrush}" VerticalScrollBarVisibility="Auto">
+  <StackPanel Spacing="22">
+    <Grid ColumnSpacing="18">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel Spacing="6">
+        <TextBlock Text="ПЛАНИРОВАНИЕ  /  КАЛЕНДАРЬ" FontSize="10" CharacterSpacing="150" Foreground="{ThemeResource AtlasAccentBrush}"/>
+        <TextBlock Text="Твоё время. Твои планы." FontSize="34" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/>
+        <TextBlock Text="Все события, встречи и личные планы в одном пространстве." FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Border Grid.Column="1" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="16" VerticalAlignment="Center">
+        <StackPanel Spacing="3">
+          <TextBlock Text="РАСПИСАНИЕ" FontSize="9" CharacterSpacing="110" Foreground="{ThemeResource AtlasSecondaryBrush}"/>
+          <TextBlock Text="ATLAS" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasAccentBrush}"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <Grid ColumnSpacing="18">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="22">
+        <StackPanel Spacing="16">
+          <Grid ColumnSpacing="10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="7">
+              <Button Content="‹" Click="CalendarPrevious_Click" Padding="12,7"/>
+              <Button Content="Сегодня" Click="CalendarToday_Click" Padding="12,7"/>
+              <Button Content="›" Click="CalendarNext_Click" Padding="12,7"/>
+            </StackPanel>
+            <TextBlock x:Name="CalendarMonthTitle" Grid.Column="1" Text="Месяц" FontSize="23" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+              <Button x:Name="CalendarMonthMode" Content="Месяц" Click="CalendarMode_Click" Tag="month" Padding="10,7" Background="{ThemeResource AtlasSelectedBrush}"/>
+              <Button x:Name="CalendarWeekMode" Content="Неделя" Click="CalendarMode_Click" Tag="week" Padding="10,7"/>
+              <Button x:Name="CalendarDayMode" Content="День" Click="CalendarMode_Click" Tag="day" Padding="10,7"/>
+            </StackPanel>
+          </Grid>
+          <Grid x:Name="CalendarWeekdayHeader" ColumnSpacing="8" Margin="0,6,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="ПН" HorizontalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/>
+            <TextBlock Grid.Column="1" Text="ВТ" HorizontalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/>
+            <TextBlock Grid.Column="2" Text="СР" HorizontalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/>
+            <TextBlock Grid.Column="3" Text="ЧТ" HorizontalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/>
+            <TextBlock Grid.Column="4" Text="ПТ" HorizontalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/>
+            <TextBlock Grid.Column="5" Text="СБ" HorizontalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/>
+            <TextBlock Grid.Column="6" Text="ВС" HorizontalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/>
+          </Grid>
+          <Grid x:Name="CalendarMonthGrid" RowSpacing="9" ColumnSpacing="9"/>
+          <TextBlock Text="Выбери дату, чтобы посмотреть её расписание" FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+        </StackPanel>
+      </Border>
+      <StackPanel Grid.Column="1" Spacing="16">
+        <Border Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="18">
+          <StackPanel Spacing="10">
+            <TextBlock Text="ВЫБРАННАЯ ДАТА" FontSize="9" CharacterSpacing="130" Foreground="{ThemeResource AtlasAccentBrush}"/>
+            <TextBlock x:Name="CalendarSelectedDateTitle" Text="Выбранный день" Foreground="{ThemeResource AtlasTextBrush}" FontSize="20" FontWeight="SemiBold"/>
+            <ItemsControl x:Name="CalendarSelectedDayEvents">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <Border Background="{ThemeResource AtlasSagePanelBrush}" CornerRadius="10" Padding="11" Margin="0,0,0,6">
+                  <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="{Binding TimeLabel}" Foreground="{ThemeResource AtlasAccentBrush}" FontSize="11" FontWeight="SemiBold"/>
+                      <TextBlock Text="{Binding Title}" Tag="UserEventData" Foreground="{ThemeResource AtlasTextBrush}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Meta}" Tag="UserEventData" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="Изменить" Tag="{Binding Id}" Click="EditCalendarEvent_Click" Padding="8,5" VerticalAlignment="Center"/>
+                  </Grid>
+                </Border>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="CalendarSelectedDayEmpty" Text="На этот день событий нет." Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="11"/>
+          </StackPanel>
+        </Border>
+        <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="18">
+          <StackPanel Spacing="12">
+            <StackPanel Spacing="4">
+              <TextBlock Text="НОВОЕ СОБЫТИЕ" FontSize="9" CharacterSpacing="130" Foreground="{ThemeResource AtlasAccentBrush}"/>
+              <TextBlock Text="Занять время" FontSize="21" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/>
+              <TextBlock Text="Atlas учтёт событие при планировании задач." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <TextBox x:Name="CalendarEventTitle" PlaceholderText="Название события"/>
+            <ToggleSwitch x:Name="CalendarEventAllDay" Header="Событие на весь день" IsOn="False"/>
+            <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <StackPanel Spacing="4"><TextBlock Text="Дата начала" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><DatePicker x:Name="CalendarEventDate"/></StackPanel>
+              <StackPanel Grid.Column="1" Spacing="4"><TextBlock Text="Время начала" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TimePicker x:Name="CalendarEventStart" ClockIdentifier="24HourClock"/></StackPanel>
+            </Grid>
+            <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <StackPanel Spacing="4"><TextBlock Text="Дата окончания" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><DatePicker x:Name="CalendarEventEndDate"/></StackPanel>
+              <StackPanel Grid.Column="1" Spacing="4"><TextBlock Text="Время окончания" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TimePicker x:Name="CalendarEventEnd" ClockIdentifier="24HourClock"/></StackPanel>
+            </Grid>
+            <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <ComboBox x:Name="CalendarEventCategory" SelectedIndex="0" MinWidth="120"><ComboBoxItem Content="Личное"/><ComboBoxItem Content="Работа"/><ComboBoxItem Content="Встреча"/><ComboBoxItem Content="Поездка"/><ComboBoxItem Content="Здоровье"/><ComboBoxItem Content="Другое"/></ComboBox>
+              <Button Grid.Column="1" Content="Добавить событие" Click="AddCalendarEvent_Click" HorizontalAlignment="Stretch" Padding="12,8" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}"/>
+            </Grid>
+            <TextBlock x:Name="CalendarEventStatus" FontSize="11" Foreground="{ThemeResource AtlasAccentBrush}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="18">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Ближайшие события" FontSize="19" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/>
+            <ListView x:Name="CalendarEventsList" Background="Transparent" BorderThickness="0" SelectionMode="None" MaxHeight="280">
+              <ListView.ItemTemplate><DataTemplate>
+                <Border Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,0,7">
+                  <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="84"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding TimeLabel}" Foreground="{ThemeResource AtlasAccentBrush}" FontSize="10" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    <StackPanel Grid.Column="1" Spacing="3"><TextBlock Text="{Binding Title}" Tag="UserEventData" Foreground="{ThemeResource AtlasTextBrush}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{Binding Meta}" Tag="UserEventData" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10" TextWrapping="Wrap"/></StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center"><Button Content="Изменить" Tag="{Binding Id}" Click="EditCalendarEvent_Click" Padding="7,4"/><Button Content="Удалить" Tag="{Binding Id}" Click="DeleteCalendarEvent_Click" Padding="7,4"/></StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate></ListView.ItemTemplate>
+            </ListView>
+            <TextBlock x:Name="CalendarEventsEmpty" Text="Событий пока нет. Добавь занятость, и Atlas начнёт учитывать её в плане." FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
+                    </Border>
+                    <Border x:Name="SettingsPanel" Grid.Row="4" Grid.RowSpan="5" Grid.ColumnSpan="2" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" CornerRadius="0" Padding="0" Visibility="Collapsed">
+                        <StackPanel Spacing="24">
+                            <StackPanel Spacing="6" Margin="0,0,0,4">
+                                <TextBlock Text="ПЕРСОНАЛИЗАЦИЯ  /  ПАРАМЕТРЫ" FontSize="10" CharacterSpacing="150" Foreground="{ThemeResource AtlasAccentBrush}"/>
+                                <TextBlock Text="Настрой Atlas под себя." FontSize="34" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/>
+                                <TextBlock Text="Внешний вид, рабочий ритм, хранение данных и подключённые календари." FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="LANGUAGE / ЯЗЫК" FontSize="10" CharacterSpacing="140" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                    <TextBlock Text="Язык интерфейса" FontSize="18" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                    <TextBlock Text="Выбери язык приложения. Настройка сохранится после перезапуска." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                    <ComboBox x:Name="LanguagePicker" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="LanguagePicker_SelectionChanged">
+                                        <ComboBoxItem Content="Русский" Tag="ru" />
+                                        <ComboBoxItem Content="English" Tag="en" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </Border>                            <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="20" Padding="24">
+                                <StackPanel Spacing="13">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="ВНЕШНИЙ ВИД" FontSize="10" CharacterSpacing="150" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                        <TextBlock Text="Оформи Atlas в стиле Lunora" FontSize="19" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                        <TextBlock Text="Шесть оригинальных коллекций, каждая со своей палитрой, текстурами и декоративными элементами." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="ТЕМА" FontSize="9" CharacterSpacing="120" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                            <ComboBox x:Name="AppearanceThemePicker" SelectedIndex="4" HorizontalAlignment="Stretch">
+                                                <ComboBoxItem Content="Botanical" Tag="botanical" />
+                                                <ComboBoxItem Content="Lavender" Tag="lavender" />
+                                                <ComboBoxItem Content="Rose Garden" Tag="rose_garden" />
+                                                <ComboBoxItem Content="Vintage Library" Tag="vintage_library" />
+                                                <ComboBoxItem Content="Moonlight" Tag="moonlight" />
+                                                <ComboBoxItem Content="Midnight" Tag="midnight" />
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="6">
+                                            <TextBlock Text="РЕЖИМ" FontSize="9" CharacterSpacing="120" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                            <ComboBox x:Name="AppearanceModePicker" SelectedIndex="1" HorizontalAlignment="Stretch">
+                                                <ComboBoxItem Content="Светлая" Tag="light" />
+                                                <ComboBoxItem Content="Тёмная" Tag="dark" />
+                                                <ComboBoxItem Content="Как в системе" Tag="system" />
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <Button Content="Применить оформление" Click="SaveAppearance_Click" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" Padding="16,9" />
+                                        <TextBlock x:Name="AppearanceStatus" VerticalAlignment="Center" Foreground="{ThemeResource AtlasAccentBrush}" FontSize="11" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="22">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="РЕЗЕРВНОЕ КОПИРОВАНИЕ" FontSize="10" CharacterSpacing="140" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                    <TextBlock Text="Защити рабочее пространство" FontSize="19" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                    <TextBlock Text="Создаёт архив проектов, задач, диалогов, календарных данных и полотен. Архив автоматически проверяется по SHA-256. OAuth-токены и ключи в архив не включаются." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <Button Content="Создать резервную копию" Click="CreateBackup_Click" Padding="14,8" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                        <Button Content="Восстановить из копии" Click="RestoreBackup_Click" Padding="14,8" Background="{ThemeResource AtlasSelectedBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" />
+                                        <TextBlock x:Name="BackupStatus" VerticalAlignment="Center" FontSize="11" Foreground="{ThemeResource AtlasAccentBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>                            <StackPanel Spacing="5">
+                                <TextBlock Text="Хранение и приложение" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                <TextBlock Text="Lunora Atlas работает локально. Твои проекты и задачи остаются на этом компьютере." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="22">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="ЛОКАЛЬНЫЕ ДАННЫЕ" FontSize="9" CharacterSpacing="140" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                    <TextBlock Text="Задачи хранятся в профиле Windows и не отправляются в облако." FontSize="13" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>                            <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="22">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="ИИ-ПОМОЩНИК" FontSize="10" CharacterSpacing="140" Foreground="{ThemeResource AtlasAccentBrush}" />
+                                    <TextBlock Text="Выбери режим Atlas" FontSize="18" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                    <TextBlock Text="Basic работает локально без модели. Local использует Qwen3 4B Instruct через Ollama на этом компьютере. Данные не отправляются в облако." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                    <ComboBox x:Name="AssistantProviderPicker" SelectedIndex="0" HorizontalAlignment="Stretch">
+                                        <ComboBoxItem Content="Atlas Basic · встроенный" Tag="Basic" />
+                                        <ComboBoxItem Content="Локальная модель · Qwen3 4B Instruct" Tag="Local" />
+                                    </ComboBox>
+                                    <StackPanel Orientation="Horizontal" Spacing="10"><Button Content="Применить режим" Click="SaveAssistantProvider_Click" Padding="14,8" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}"/><TextBlock x:Name="AssistantProviderStatus" FontSize="11" VerticalAlignment="Center" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/></StackPanel>
+                                </StackPanel>
+                            </Border>                            <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="22">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="РАБОЧИЙ ДЕНЬ" FontSize="10" CharacterSpacing="140" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                    <TextBlock Text="Время, в пределах которого Atlas будет распределять задачи. Если начинаешь позже, план строится с текущего времени." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap" />
+                                    <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="5"><TextBlock Text="Начало" Foreground="{ThemeResource AtlasTextBrush}"/><TimePicker x:Name="WorkdayStartPicker" ClockIdentifier="24HourClock" Time="09:00:00" /></StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="5"><TextBlock Text="Окончание" Foreground="{ThemeResource AtlasTextBrush}"/><TimePicker x:Name="WorkdayEndPicker" ClockIdentifier="24HourClock" Time="18:00:00" /></StackPanel>
+                                    </Grid>
+                                    <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="5"><TextBlock Text="Фокус до перерыва, мин" Foreground="{ThemeResource AtlasTextBrush}"/><NumberBox x:Name="FocusIntervalInput" Minimum="15" Maximum="240" Value="90" SpinButtonPlacementMode="Compact" /></StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="5"><TextBlock Text="Длительность перерыва, мин" Foreground="{ThemeResource AtlasTextBrush}"/><NumberBox x:Name="BreakDurationInput" Minimum="5" Maximum="60" Value="10" SpinButtonPlacementMode="Compact" /></StackPanel>
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Spacing="12"><Button Content="Сохранить настройки" Click="SavePlannerSettings_Click" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" Padding="14,8" /><TextBlock x:Name="PlannerSettingsStatus" VerticalAlignment="Center" Foreground="{ThemeResource AtlasAccentBrush}" /></StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="22">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="ИСТОЧНИКИ КАЛЕНДАРЕЙ" FontSize="10" CharacterSpacing="140" Foreground="{ThemeResource AtlasSecondaryBrush}"/>
+                                    <TextBlock Text="Подключённые календари будут собираться в одном расписании. События сохраняют связь со своим исходным календарём." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/>
+                                    <ItemsControl x:Name="CalendarSourcesList">
+                                        <ItemsControl.ItemTemplate><DataTemplate>
+                                            <Border Background="{ThemeResource AtlasBackgroundBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="13" Margin="0,0,0,7">
+                                                <Grid ColumnSpacing="10"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <Border Width="9" Height="9" CornerRadius="5" Background="{Binding Color}" VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="1" Spacing="2"><TextBlock Text="{Binding Name}" Foreground="{ThemeResource AtlasTextBrush}" FontSize="12" FontWeight="SemiBold"/><TextBlock Text="{Binding StatusLabel}" Foreground="{ThemeResource AtlasSecondaryBrush}" FontSize="10"/></StackPanel>
+                                                    <TextBlock Grid.Column="2" Text="{Binding DirectionLabel}" Foreground="{ThemeResource AtlasAccentBrush}" FontSize="10" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate></ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <ComboBox x:Name="CalendarProviderPicker" SelectedIndex="0" HorizontalAlignment="Stretch">
+                                            <ComboBoxItem Content="Google Calendar" Tag="Google"/>
+                                            <ComboBoxItem Content="Lunora Atelier" Tag="LunoraAtelier"/>
+                                        </ComboBox>
+                                        <Button Grid.Column="1" Content="Добавить источник" Click="AddCalendarSource_Click" Padding="12,8" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}"/>
+                                    </Grid>
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="Подключи Google Calendar напрямую через свой Google-аккаунт. Atlas откроет страницу Google для подтверждения доступа. Вводить ключи и настраивать Google Cloud не нужно." FontSize="12" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Button Content="Подключить Google Calendar" Click="ConnectGoogleCalendar_Click" Padding="12,8" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}"/>
+                                            <Button Content="Синхронизировать сейчас" Click="SyncGoogleCalendar_Click" Padding="12,8" Background="{ThemeResource AtlasSelectedBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock x:Name="CalendarSourcesStatus" Text="Google Calendar пока не подключён." FontSize="11" Foreground="{ThemeResource AtlasAccentBrush}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Border Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="18" Padding="22">
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="ВЕРСИЯ" FontSize="9" CharacterSpacing="130" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                        <TextBlock Text="0.1.0-dev" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                                                <Border Grid.Column="1" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="16">
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="РЕЗЕРВНОЕ КОПИРОВАНИЕ" FontSize="9" CharacterSpacing="130" Foreground="{ThemeResource AtlasSecondaryBrush}" />
+                                        <TextBlock x:Name="BackupSummaryStatus" Text="Резервная копия ещё не создана" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+            <Grid x:Name="AtlasPage" Grid.Row="1" Visibility="Collapsed" Padding="28,18,28,20">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Grid Grid.RowSpan="2" IsHitTestVisible="False">
+                    <Image x:Name="AtlasThemeTextureImage" Stretch="UniformToFill" Opacity="0.045" IsHitTestVisible="False" />
+                    <Image x:Name="AtlasThemeDecorationImage" Width="330" Height="330" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,48,54,0" Opacity="0.10" IsHitTestVisible="False" />
+                    <Image x:Name="AtlasThemeSecondaryDecorationImage" Width="220" Height="180" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="42,0,0,34" Opacity="0.055" IsHitTestVisible="False" />
+                </Grid>
+                <StackPanel Spacing="5" Margin="0,0,0,22"><TextBlock Text="РАБОЧЕЕ ПРОСТРАНСТВО  /  ИНТЕЛЛЕКТ" FontSize="10" CharacterSpacing="150" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock Text="Атлас" FontSize="34" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="Анализируй проекты, строй планы и разбирай сложные задачи в одном пространстве." FontSize="13" Foreground="{ThemeResource AtlasSecondaryBrush}" TextWrapping="Wrap"/><Image x:Name="AtlasSectionDividerImage" Width="250" Height="13" HorizontalAlignment="Left" Stretch="Fill" Margin="0,7,0,0" Opacity="0.62" IsHitTestVisible="False" /></StackPanel>
+                <Border Grid.Row="1" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="22" Padding="16" VerticalAlignment="Stretch">
+                    <Grid RowSpacing="16" ColumnSpacing="16"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Grid Grid.ColumnSpan="2" ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="260"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Spacing="4"><TextBlock Text="Диалог с Атласом" FontSize="18" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Text="Локальный помощник · Контекст проектов и задач" FontSize="11" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel><ComboBox x:Name="AtlasProjectSelector" Grid.Column="1" PlaceholderText="Все проекты" SelectionChanged="AtlasProjectSelector_SelectionChanged" MinWidth="220" VerticalAlignment="Center" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}"/><Border Grid.Column="2" Background="{ThemeResource AtlasSagePanelBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10,6" VerticalAlignment="Center"><TextBlock x:Name="AssistantModeLabel" Text="LOCAL AI" FontSize="9" CharacterSpacing="90" FontWeight="SemiBold" Foreground="{ThemeResource AtlasAccentBrush}"/></Border></Grid>
+                                                <Border Grid.Row="1" Grid.Column="0" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="10" VerticalAlignment="Stretch"><Grid RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid ColumnSpacing="6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="История" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}" VerticalAlignment="Center"/><Button Grid.Column="1" Content="＋" Click="AtlasNewConversation_Click" Padding="9,5"/></Grid><ListView x:Name="AtlasConversationList" Grid.Row="1" SelectionChanged="AtlasConversationList_SelectionChanged" Background="Transparent" BorderThickness="0" SelectionMode="Single"/><StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="6"><Button Content="Переименовать" Click="AtlasRenameConversation_Click" Padding="8,6" FontSize="10"/><Button Content="Удалить" Click="AtlasDeleteConversation_Click" Padding="8,6" FontSize="10"/></StackPanel></Grid></Border>                        <Border Grid.Row="1" Grid.Column="1" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="14" VerticalAlignment="Stretch">
+                            <Grid>
+                                <ScrollViewer x:Name="AssistantChatScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                                        <StackPanel Spacing="16">
+                                        <Border x:Name="AtlasAnalyticsPanel" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="14" Visibility="Collapsed">
+                                            <StackPanel Spacing="12">
+                                                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Сводка проекта" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock Grid.Column="1" x:Name="AtlasAnalyticsScope" Text="Все проекты" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></Grid>
+                                                <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                    <Border Background="{ThemeResource AtlasSidebarBrush}" CornerRadius="10" Padding="10,9"><StackPanel Spacing="3"><TextBlock Text="Активные" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="AtlasMetricActive" Text="0" FontSize="23" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/></StackPanel></Border>
+                                                    <Border Grid.Column="1" Background="{ThemeResource AtlasSidebarBrush}" CornerRadius="10" Padding="10,9"><StackPanel Spacing="3"><TextBlock Text="Просрочено" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="AtlasMetricOverdue" Text="0" FontSize="23" FontWeight="SemiBold" Foreground="{ThemeResource AtlasDangerBrush}"/></StackPanel></Border>
+                                                    <Border Grid.Column="2" Background="{ThemeResource AtlasSidebarBrush}" CornerRadius="10" Padding="10,9"><StackPanel Spacing="3"><TextBlock Text="Высокий приоритет" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="AtlasMetricPriority" Text="0" FontSize="23" FontWeight="SemiBold" Foreground="{ThemeResource AtlasWarningBrush}"/></StackPanel></Border>
+                                                    <Border Grid.Column="3" Background="{ThemeResource AtlasSidebarBrush}" CornerRadius="10" Padding="10,9"><StackPanel Spacing="3"><TextBlock Text="Этапы" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><TextBlock x:Name="AtlasMetricStages" Text="0" FontSize="23" FontWeight="SemiBold" Foreground="{ThemeResource AtlasAccentBrush}"/></StackPanel></Border>
+                                                </Grid>
+                                                <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel Spacing="5"><TextBlock Text="Загрузка по приоритету" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><ProgressBar x:Name="AtlasPriorityBar" Minimum="0" Maximum="100" Value="0" Height="7" Foreground="{ThemeResource AtlasWarningBrush}"/><TextBlock x:Name="AtlasPriorityCaption" Text="0 из 0 задач" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel><StackPanel Grid.Column="1" Spacing="5"><TextBlock Text="Выполнение этапов" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/><ProgressBar x:Name="AtlasStageBar" Minimum="0" Maximum="100" Value="0" Height="7" Foreground="{ThemeResource AtlasAccentBrush}"/><TextBlock x:Name="AtlasStageCaption" Text="0 из 0 завершено" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel></Grid>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border x:Name="AtlasInsightPanel" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="12" Visibility="Collapsed">
+                                            <StackPanel Spacing="8"><TextBlock Text="ДЕТАЛИ АНАЛИЗА" FontSize="10" FontWeight="SemiBold" CharacterSpacing="1.2" Foreground="{ThemeResource AtlasSecondaryBrush}"/><StackPanel x:Name="AtlasInsightCards" Spacing="0"/></StackPanel>
+                                        </Border>
+                                        <TextBlock x:Name="DaylineResponse" Text="Привет! Я Атлас. Помогаю управлять проектами и задачами, разбирать нагрузку, планировать работу и находить следующие шаги." FontSize="14" Foreground="{ThemeResource AtlasTextBrush}" TextWrapping="Wrap" LineHeight="25" IsTextSelectionEnabled="True"/>
+                                        <StackPanel x:Name="AtlasTranscriptPanel" Spacing="12" Visibility="Collapsed"/>
+                                        <Border x:Name="AtlasThinkingPanel" HorizontalAlignment="Right" Background="{ThemeResource AtlasSurfaceBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="14,10" Visibility="Collapsed">
+                                            <StackPanel Orientation="Horizontal" Spacing="11">
+                                                <ProgressRing IsActive="True" Width="18" Height="18" Foreground="{ThemeResource AtlasAccentBrush}"/>
+                                                <StackPanel Spacing="2"><TextBlock x:Name="AtlasThinkingTitle" Text="Атлас думает" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource AtlasTextBrush}"/><TextBlock x:Name="AtlasThinkingSubtitle" Text="Анализирую запрос и подбираю ответ…" FontSize="10" Foreground="{ThemeResource AtlasSecondaryBrush}"/></StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="2" Grid.Column="1" ColumnSpacing="10" IsHitTestVisible="True"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="DaylineCommandInput" IsEnabled="True" IsHitTestVisible="True" PlaceholderText="Напиши сообщение Атласу..." Padding="15,13" Background="{ThemeResource AtlasSidebarBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" KeyDown="DaylineCommandInput_KeyDown" VerticalContentAlignment="Center" MinHeight="50"/><Button x:Name="DaylineSendButton" Grid.Column="1" Content="Отправить" Click="DaylineCommand_Click" IsEnabled="True" IsHitTestVisible="True" Padding="20,12" Background="{ThemeResource AtlasAccentBrush}" BorderBrush="{ThemeResource AtlasBorderBrush}" VerticalAlignment="Stretch"/></Grid>
+                    </Grid></Border>
+            </Grid>        </Grid>
+
+
+    </Grid>
+
+
+
+</Window>
