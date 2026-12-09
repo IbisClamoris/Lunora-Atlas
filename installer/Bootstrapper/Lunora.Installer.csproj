@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Lunora-Atlas-Setup-1.0.0</AssemblyName>
+    <RootNamespace>Lunora.Installer</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../src/Lunora.Dayline.Desktop/Assets/AtlasIcons/botanical.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>Lunora Atlas Setup</Product>
+    <Company>Lunora</Company>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../Output/Lunora-Atlas-Setup-1.0.0.exe" LogicalName="Lunora.Installer.Lunora-Payload.exe" />
+    <EmbeddedResource Include="../../src/Lunora.Dayline.Desktop/Assets/AtlasIcons/botanical.ico" LogicalName="Lunora.Installer.AppIcon.ico" />
+  </ItemGroup>
+</Project>
